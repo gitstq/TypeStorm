@@ -1,0 +1,27 @@
+{
+  "name": "typestorm",
+  "version": "1.0.0",
+  "description": "TypeStorm — Zero-dependency, offline browser typing speed tester & trainer. 零依赖、可离线的浏览器打字测速与训练工具。",
+  "type": "module",
+  "main": "js/app.js",
+  "scripts": {
+    "serve": "node scripts/serve.js",
+    "build": "node scripts/build.js",
+    "test": "node scripts/smoke.test.js"
+  },
+  "keywords": [
+    "typing-test",
+    "wpm",
+    "typing-trainer",
+    "type-speed",
+    "frontend",
+    "vanilla-js",
+    "zero-dependency",
+    "offline"
+  ],
+  "author": "gitstq",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  }
+}

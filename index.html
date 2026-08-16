@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeStorm · 炫速打字训练场</title>
+  <meta name="description" content="TypeStorm — 零依赖、可离线的浏览器打字测速与训练工具。实时 WPM / 准确率 / 一致性统计，多种训练模式，个人记录与趋势图表。100% 本地运行，无需后端。" />
+  <meta property="og:title" content="TypeStorm · 炫速打字训练场" />
+  <meta property="og:description" content="零依赖、可离线的浏览器打字测速与训练工具" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ===== 顶部导航 ===== -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="assets/logo.svg" alt="TypeStorm logo" width="34" height="34" />
+        <span class="brand-name">TypeStorm</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#arena">训练场</a>
+        <a href="#stats">数据</a>
+        <a href="#modes">模式</a>
+        <a href="#about">关于</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换明暗主题">◐</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===== 首屏 Hero ===== -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">ZERO-DEPENDENCY · OFFLINE · PRIVATE</p>
+        <h1 class="hero-title">让每一次敲击<br />都有<span class="accent">风暴</span>般的速度</h1>
+        <p class="hero-sub">TypeStorm 是一款完全在浏览器本地运行的专业打字测速与训练工具。无需联网、无需安装、无隐私泄露，打开即用。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#arena">开始训练 →</a>
+          <a class="btn btn-ghost" href="#modes">查看模式</a>
+        </div>
+        <div class="hero-metrics" aria-label="TypeStorm 亮点">
+          <div><strong>3+</strong><span>训练模式</span></div>
+          <div><strong>0</strong><span>后端依赖</span></div>
+          <div><strong>∞</strong><span>本地记录</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 打字训练场 ===== -->
+    <section class="arena" id="arena">
+      <div class="arena-inner">
+        <div class="arena-head">
+          <h2 class="section-title">训练场</h2>
+          <div class="mode-picker" role="tablist" aria-label="训练模式">
+            <button class="mode-btn active" data-mode="words" role="tab">单词</button>
+            <button class="mode-btn" data-mode="quotes" role="tab">名言</button>
+            <button class="mode-btn" data-mode="text" role="tab">短文</button>
+          </div>
+          <div class="time-picker" id="timePicker" aria-label="时长选择">
+            <button class="time-btn active" data-sec="30">30s</button>
+            <button class="time-btn" data-sec="60">60s</button>
+            <button class="time-btn" data-sec="120">120s</button>
+          </div>
+        </div>
+
+        <div class="live-stats" id="liveStats" aria-live="polite">
+          <div class="stat"><span class="stat-label">WPM</span><span class="stat-value" id="liveWpm">0</span></div>
+          <div class="stat"><span class="stat-label">准确率</span><span class="stat-value" id="liveAcc">100%</span></div>
+          <div class="stat"><span class="stat-label">已输入</span><span class="stat-value" id="liveChars">0</span></div>
+          <div class="stat"><span class="stat-label">剩余</span><span class="stat-value" id="liveLeft">30s</span></div>
+        </div>
+
+        <div class="text-panel" id="textPanel" tabindex="0" aria-label="打字区域">
+          <div class="prompt" id="promptText"></div>
+        </div>
+
+        <div class="arena-controls">
+          <button class="btn btn-primary" id="newTestBtn">重新开始</button>
+          <button class="btn btn-ghost" id="restartBtn" title="Esc">重打本段</button>
+          <span class="hint">输入框聚焦后直接打字，按 Esc 重打，Tab 切换模式</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 结果面板 ===== -->
+    <section class="results hidden" id="results" aria-hidden="true">
+      <div class="results-inner">
+        <h2 class="section-title">本次结果</h2>
+        <div class="result-grid">
+          <div class="result-card big"><span class="result-num" id="rWpm">0</span><span class="result-lab">WPM</span></div>
+          <div class="result-card"><span class="result-num" id="rCpm">0</span><span class="result-lab">CPM</span></div>
+          <div class="result-card"><span class="result-num" id="rAcc">0%</span><span class="result-lab">准确率</span></div>
+          <div class="result-card"><span class="result-num" id="rCons">0%</span><span class="result-lab">一致性</span></div>
+          <div class="result-card"><span class="result-num" id="rErrors">0</span><span class="result-lab">错误</span></div>
+          <div class="result-card"><span class="result-num" id="rBest">0</span><span class="result-lab">个人最佳</span></div>
+        </div>
+        <div class="results-actions">
+          <button class="btn btn-primary" id="againBtn">再来一次</button>
+          <button class="btn btn-ghost" id="saveBtn">保存记录</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 数据/趋势 ===== -->
+    <section class="stats" id="stats">
+      <div class="stats-inner">
+        <h2 class="section-title">我的数据</h2>
+        <div class="stats-summary" id="statsSummary"></div>
+        <div class="chart-wrap">
+          <canvas id="trendChart" height="260" aria-label="WPM 趋势图"></canvas>
+        </div>
+        <div class="history-table-wrap">
+          <table class="history-table" id="historyTable">
+            <thead><tr><th>时间</th><th>模式</th><th>WPM</th><th>准确率</th><th>一致性</th></tr></thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+          <p class="empty-hint" id="historyEmpty">暂无记录，去完成一次训练吧！</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 模式介绍 ===== -->
+    <section class="modes" id="modes">
+      <div class="modes-inner">
+        <h2 class="section-title">训练模式</h2>
+        <div class="mode-cards">
+          <article class="mode-block">
+            <h3>⚡ 单词模式</h3>
+            <p>随机高频英语单词，适合热身与基础速度冲刺。可选 30 / 60 / 120 秒。</p>
+          </article>
+          <article class="mode-block">
+            <h3>💬 名言模式</h3>
+            <p>来自开发者与名人的经典语录，训练标点与大小写手感。</p>
+          </article>
+          <article class="mode-block">
+            <h3>📄 短文模式</h3>
+            <p>完整段落文本，贴近真实阅读与写作场景，检验综合稳定度。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 关于 ===== -->
+    <section class="about" id="about">
+      <div class="about-inner">
+        <h2 class="section-title">关于 TypeStorm</h2>
+        <p>TypeStorm 坚持 <strong>零依赖、零后端、纯本地</strong> 的极简理念。所有文本与统计都在你的浏览器内完成，数据仅保存在本地 <code>localStorage</code>，你可以完全掌控自己的隐私。</p>
+        <p>项目完全开源，欢迎贡献与改进。详见仓库 <a href="https://github.com/gitstq/TypeStorm" target="_blank" rel="noopener">README</a>。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> TypeStorm · MIT License · 开源项目</p>
+  </footer>
+
+  <script src="js/words.js"></script>
+  <script src="js/quotes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
